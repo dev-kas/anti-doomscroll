@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "name": "Anti-Doomscroll",
+  "version": "1.0.0",
+  "description": "Puts YouTube Shorts on a token bucket: 5 shorts per 30 minutes, then a hard 30-minute cooldown. No override button.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "history",
+    "storage",
+    "tabs",
+    "alarms",
+    "webRequest",
+    "webRequestBlocking",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Anti-Doomscroll",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "web_accessible_resources": ["blocked.html"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "anti-doomscroll@local.tools",
+      "strict_min_version": "78.0"
+    }
+  }
+}

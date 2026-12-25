@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      background: #14141a;
+      color: #eceef4;
+      font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13px;
+    }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    header svg { width: 20px; height: 20px; }
+    header h1 { font-size: 14px; margin: 0; font-weight: 600; }
+    .card {
+      background: #1c1c24;
+      border: 1px solid #2a2a34;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .state { display: flex; justify-content: space-between; align-items: baseline; }
+    .state .label { font-weight: 600; }
+    .state.ok .label { color: #35c46a; }
+    .state.blocked .label { color: #ff5c5c; }
+    .state .timer { color: #b9bdc9; font-variant-numeric: tabular-nums; }
+    .dots { display: flex; gap: 6px; margin-top: 10px; }
+    .dot { height: 8px; flex: 1; border-radius: 4px; background: #2a2a34; }
+    .dot.used { background: #ff5c5c; }
+    .sub { margin-top: 8px; color: #8a8f9c; }
+    h2 {
+      font-size: 11px;
+      margin: 12px 0 6px;
+      color: #8a8f9c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 130px; overflow-y: auto; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #1c1c24;
+      border: 1px solid #2a2a34;
+      margin-bottom: 4px;
+    }
+    li .u { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li .t { color: #8a8f9c; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .empty { color: #8a8f9c; padding: 4px 0; display: none; }
+    footer { margin-top: 10px; display: flex; justify-content: flex-end; }
+    button {
+      background: #27272f;
+      color: #eceef4;
+      border: 1px solid #3a3a44;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #32323c; }
+  </style>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 96 96" aria-hidden="true">
+      <circle cx="48" cy="48" r="24" fill="none" stroke="#ff5c5c" stroke-width="8"/>
+      <path d="M48 34 v14 l10 8" fill="none" stroke="#eceef4" stroke-width="8"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="24" y1="72" x2="72" y2="24" stroke="#ff5c5c" stroke-width="11" stroke-linecap="round"/>
+    </svg>
+    <h1>Anti-Doomscroll</h1>
+  </header>
+
+  <div class="card">
+    <div class="state ok" id="state">
+      <span class="label">Loading</span>
+      <span class="timer"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+
+  <h2>Shorts in this bucket</h2>
+  <ul id="entries"></ul>
+  <div class="empty" id="empty">Nothing counted yet.</div>
+
+  <footer>
+    <button id="resync">Re-sync from history</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
